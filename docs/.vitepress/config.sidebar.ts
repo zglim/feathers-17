@@ -170,6 +170,10 @@ export default {
               link: '/guides/cli/declarations.md'
             },
             {
+              text: '📄 health',
+              link: '/guides/cli/health.md'
+            },
+            {
               text: '📄 logger',
               link: '/guides/cli/logger.md'
             },
@@ -193,6 +197,10 @@ export default {
             {
               text: '📄 app.test',
               link: '/guides/cli/app.test.md'
+            },
+            {
+              text: '📄 health.test',
+              link: '/guides/cli/health.test.md'
             },
             {
               text: '📄 &lt;service&gt;.test',

@@ -35,6 +35,25 @@ This project uses [Feathers](http://feathersjs.com). An open source framework fo
     npm start
     \`\`\`
 
+## Health Check
+
+This application includes a built-in health check endpoint at \`/health\`. You can use it to verify that the application is running and responsive:
+
+\`\`\`
+curl http://localhost:3030/health
+\`\`\`
+
+The endpoint returns a JSON response with the application status and uptime:
+
+\`\`\`json
+{
+  "status": "ok",
+  "uptime": 123.456
+}
+\`\`\`
+
+This is useful for load balancers, container orchestrators (e.g. Kubernetes), and monitoring tools that need a lightweight liveness probe.
+
 ## Testing
 
 Run \`npm test\` and all your tests in the \`test/\` directory will be run.
