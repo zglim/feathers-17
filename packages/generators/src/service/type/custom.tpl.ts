@@ -1,6 +1,7 @@
 import { toFile } from '@featherscloud/pinion'
 import { renderSource } from '../../commons.js'
 import { ServiceGeneratorContext } from '../index.js'
+import { schemaTypesBlock, schemaReExport, applicationImport } from '../templates/base.js'
 
 export const template = ({
   className,
@@ -11,25 +12,10 @@ export const template = ({
 }: ServiceGeneratorContext) => /* ts */ `// For more information about this file see https://dove.feathersjs.com/guides/cli/service.class.html#custom-services
 import type { Id, NullableId, Params, ServiceInterface } from '@feathersjs/feathers'
 
-import type { Application } from '${relative}/declarations'
-${
-  schema
-    ? `import type {
-  ${upperName},
-  ${upperName}Data,
-  ${upperName}Patch,
-  ${upperName}Query
-} from './${fileName}.schema'
-`
-    : `
-type ${upperName} = any
-type ${upperName}Data = any
-type ${upperName}Patch = any
-type ${upperName}Query = any
-`
-}
+${applicationImport({ relative })}
+${schemaTypesBlock({ upperName, schema, fileName })}
 
-export type { ${upperName}, ${upperName}Data, ${upperName}Patch, ${upperName}Query }
+${schemaReExport({ upperName })}
 
 export interface ${className}Options {
   app: Application

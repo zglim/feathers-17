@@ -1,6 +1,7 @@
 import { toFile } from '@featherscloud/pinion'
 import { renderSource, yyyymmddhhmmss } from '../../commons.js'
 import { ServiceGeneratorContext } from '../index.js'
+import { schemaTypesBlock, schemaReExport, applicationImport } from '../templates/base.js'
 
 const migrationTemplate = ({
   kebabPath,
@@ -17,10 +18,10 @@ export async function up(knex: Knex): Promise<void> {
         ? authStrategies
             .map((name) =>
               name === 'local'
-                ? `    
+                ? `
     table.string('email').unique()
     table.string('password')`
-                : `    
+                : `
     table.string('${name}Id')`
             )
             .join('\n')
@@ -47,25 +48,10 @@ import type { Params } from '@feathersjs/feathers'
 import { KnexService } from '@feathersjs/knex'
 import type { KnexAdapterParams, KnexAdapterOptions } from '@feathersjs/knex'
 
-import type { Application } from '${relative}/declarations'
-${
-  schema
-    ? `import type {
-  ${upperName},
-  ${upperName}Data,
-  ${upperName}Patch,
-  ${upperName}Query
-} from './${fileName}.schema'
-`
-    : `
-type ${upperName} = any
-type ${upperName}Data = any
-type ${upperName}Patch = any
-type ${upperName}Query = any
-`
-}
+${applicationImport({ relative })}
+${schemaTypesBlock({ upperName, schema, fileName })}
 
-export type { ${upperName}, ${upperName}Data, ${upperName}Patch, ${upperName}Query }
+${schemaReExport({ upperName })}
 
 export interface ${upperName}Params extends KnexAdapterParams<${upperName}Query> {
 }

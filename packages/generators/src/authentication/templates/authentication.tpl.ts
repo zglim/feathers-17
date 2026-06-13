@@ -1,7 +1,7 @@
 import { before, toFile } from '@featherscloud/pinion'
 import { injectSource, renderSource } from '../../commons.js'
 import { AuthenticationGeneratorContext } from '../index.js'
-import { localTemplate, oauthTemplate } from '../../commons.js'
+import { localTemplate, oauthTemplate } from '../../auth-strategies.js'
 
 const template = ({
   authStrategies

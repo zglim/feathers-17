@@ -40,11 +40,31 @@ export type DatabaseType = (typeof DATABASE_TYPES)[number]
  */
 export const getDatabaseAdapter = (database: DatabaseType) => (database === 'mongodb' ? 'mongodb' : 'knex')
 
+// ---------------------------------------------------------------------------
+// Shared union types — keep these in one place so generators and templates
+// don't re-declare the same literal unions with slightly different names.
+// ---------------------------------------------------------------------------
+
+/** Source language used by the generated project. */
+export type Language = 'ts' | 'js'
+
+/** Supported package managers. */
+export type Packager = 'yarn' | 'npm' | 'pnpm'
+
+/** Transport protocols a generated app can expose. */
+export type Transport = 'rest' | 'websockets'
+
+/** HTTP framework options. */
+export type Framework = 'koa' | 'express'
+
+/** Schema definition format (or `false` for none). */
+export type SchemaFormat = 'typebox' | 'json' | false
+
 export type FeathersAppInfo = {
   /**
    * The application language
    */
-  language: 'ts' | 'js'
+  language: Language
   /**
    * The main database
    */
@@ -52,19 +72,19 @@ export type FeathersAppInfo = {
   /**
    * The package manager used
    */
-  packager: 'yarn' | 'npm' | 'pnpm'
+  packager: Packager
   /**
    * A list of all chosen transports
    */
-  transports: ('rest' | 'websockets')[]
+  transports: Transport[]
   /**
    * The HTTP framework used
    */
-  framework: 'koa' | 'express'
+  framework: Framework
   /**
    * The main schema definition format
    */
-  schema: 'typebox' | 'json' | false
+  schema: SchemaFormat
 }
 
 export interface AppPackageJson extends PackageJson {
@@ -92,7 +112,7 @@ export interface FeathersBaseContext extends PinionContext {
   /**
    * The language the app is generated in
    */
-  language: 'js' | 'ts'
+  language: Language
   /**
    * A list dependencies that should be installed with a certain version.
    * Used for installing development dependencies during testing.
@@ -216,7 +236,7 @@ export const getJavaScript = (typescript: string, options: ts.TranspileOptions =
   return fixLocalImports(restoreNewLines(transpiled.outputText))
 }
 
-const getFileName = async <C extends PinionContext & { language: 'js' | 'ts' }>(
+const getFileName = async <C extends PinionContext & { language: Language }>(
   target: Callable<string, C>,
   ctx: C
 ) => `${await getCallable(target, ctx)}.${ctx.language}`
@@ -247,7 +267,7 @@ export const PRETTIERRC: PrettierOptions = {
  * @returns The updated context
  */
 export const prettify =
-  <C extends PinionContext & { language: 'js' | 'ts' }>(
+  <C extends PinionContext & { language: Language }>(
     target: Callable<string, C>,
     options: PrettierOptions = PRETTIERRC
   ) =>
@@ -279,7 +299,7 @@ export const prettify =
  * @returns The updated context
  */
 export const renderSource =
-  <C extends PinionContext & { language: 'js' | 'ts' }>(
+  <C extends PinionContext & { language: Language }>(
     template: Callable<string, C>,
     target: Callable<string, C>,
     options?: { force: boolean }
@@ -294,7 +314,7 @@ export const renderSource =
   }
 
 export const install =
-  <C extends PinionContext & { language: 'js' | 'ts' }>(
+  <C extends PinionContext & { language: Language }>(
     dependencies: Callable<string[], C>,
     dev: Callable<boolean, C>,
     packager: Callable<string, C>
@@ -317,7 +337,7 @@ export const install =
  * @returns
  */
 export const injectSource =
-  <C extends PinionContext & { language: 'js' | 'ts' }>(
+  <C extends PinionContext & { language: Language }>(
     template: Callable<string, C>,
     location: Location<C>,
     target: Callable<string, C>,
@@ -358,21 +378,9 @@ export const yyyymmddhhmmss = (offset = 0) => {
   )
 }
 
-/**
- * Render a template if `local` authentication strategy has been selected
- * @param authStrategies The list of selected authentication strategies
- * @param content The content to render if `local` is selected
- * @param alt The content to render if `local` is not selected
- * @returns
- */
-export const localTemplate = (authStrategies: string[], content: string, alt = '') =>
-  authStrategies.includes('local') ? content : alt
 
 /**
- * Render a template if an `oauth` authentication strategy has been selected
- * @param authStrategies
- * @param content
- * @returns
+ * @deprecated Import from `../auth-strategies.js` instead.
+ * Re-exported here for backward compatibility.
  */
-export const oauthTemplate = (authStrategies: string[], content: string) =>
-  authStrategies.filter((s) => s !== 'local').length > 0 ? content : ''
+export { localTemplate, oauthTemplate } from './auth-strategies.js'

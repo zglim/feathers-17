@@ -1,5 +1,6 @@
 import { toFile, when } from '@featherscloud/pinion'
-import { fileExists, localTemplate, renderSource } from '../../commons.js'
+import { fileExists, renderSource } from '../../commons.js'
+import { localTemplate } from '../../auth-strategies.js'
 import { ServiceGeneratorContext } from '../index.js'
 
 const authFieldsTemplate = (authStrategies: string[]) =>

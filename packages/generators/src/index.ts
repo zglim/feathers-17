@@ -1,6 +1,8 @@
 export * from '@featherscloud/pinion'
 
 export * from './commons.js'
+export * from './transport.js'
+export * from './auth-strategies.js'
 export * as app from './app/index.js'
 export * as authentication from './authentication/index.js'
 export * as connection from './connection/index.js'

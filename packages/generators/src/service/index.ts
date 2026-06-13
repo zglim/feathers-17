@@ -10,7 +10,8 @@ import {
   FeathersBaseContext,
   fileExists,
   getDatabaseAdapter,
-  initializeBaseContext
+  initializeBaseContext,
+  SchemaFormat
 } from '../commons.js'
 
 // Set __dirname in es module
@@ -64,7 +65,7 @@ export interface ServiceGeneratorContext extends FeathersBaseContext {
   /**
    * Which schema definition format to use
    */
-  schema: 'typebox' | 'json' | false
+  schema: SchemaFormat
   /**
    * Wether this service uses authentication
    */
@@ -80,11 +81,18 @@ export interface ServiceGeneratorContext extends FeathersBaseContext {
 }
 
 /**
- * Parameters the generator is called with
+ * Parameters the generator is called with.
+ *
+ * Derived fields (`camelName`, `upperName`, `className`, `kebabName`,
+ * `kebabPath`, `relative`, `fileName`, `folder`) are computed inside the
+ * generator pipeline and should **not** be supplied by callers.
  */
 export type ServiceGeneratorArguments = FeathersBaseContext &
   Partial<
-    Pick<ServiceGeneratorContext, 'name' | 'path' | 'type' | 'authentication' | 'isEntityService' | 'schema'>
+    Pick<
+      ServiceGeneratorContext,
+      'name' | 'path' | 'type' | 'authentication' | 'isEntityService' | 'schema' | 'authStrategies'
+    >
   >
 
 export const generate = (ctx: ServiceGeneratorArguments) =>

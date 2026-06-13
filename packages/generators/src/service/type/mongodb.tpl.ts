@@ -1,6 +1,7 @@
 import { toFile } from '@featherscloud/pinion'
 import { renderSource } from '../../commons.js'
 import { ServiceGeneratorContext } from '../index.js'
+import { schemaTypesBlock, schemaReExport, applicationImport } from '../templates/base.js'
 
 export const template = ({
   className,
@@ -11,28 +12,13 @@ export const template = ({
   relative
 }: ServiceGeneratorContext) => /* ts */ `// For more information about this file see https://dove.feathersjs.com/guides/cli/service.class.html#database-services
 import type { Params } from '@feathersjs/feathers'
-import { MongoDBService } from \'@feathersjs/mongodb\'
-import type { MongoDBAdapterParams, MongoDBAdapterOptions } from \'@feathersjs/mongodb\'
+import { MongoDBService } from '@feathersjs/mongodb'
+import type { MongoDBAdapterParams, MongoDBAdapterOptions } from '@feathersjs/mongodb'
 
-import type { Application } from '${relative}/declarations'
-${
-  schema
-    ? `import type {
-  ${upperName},
-  ${upperName}Data,
-  ${upperName}Patch,
-  ${upperName}Query
-} from './${fileName}.schema'
-`
-    : `
-type ${upperName} = any
-type ${upperName}Data = any
-type ${upperName}Patch = any
-type ${upperName}Query = any
-`
-}
+${applicationImport({ relative })}
+${schemaTypesBlock({ upperName, schema, fileName })}
 
-export type { ${upperName}, ${upperName}Data, ${upperName}Patch, ${upperName}Query }
+${schemaReExport({ upperName })}
 
 export interface ${upperName}Params extends MongoDBAdapterParams<${upperName}Query> {
 }
