@@ -1,0 +1,78 @@
+{
+  "name": "@feathersjs/client",
+  "description": "A module that consolidates Feathers client modules for REST (jQuery, Request, Superagent) and Websocket (Socket.io, Primus) connections",
+  "version": "5.0.45",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/feathersjs/feathers.git",
+    "directory": "packages/client"
+  },
+  "license": "MIT",
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/daffl"
+  },
+  "bugs": {
+    "url": "https://github.com/feathersjs/feathers/issues"
+  },
+  "homepage": "https://github.com/feathersjs/client",
+  "keywords": [
+    "feathers",
+    "feathers-plugin"
+  ],
+  "author": "Feathers contributors",
+  "engines": {
+    "node": ">= 12"
+  },
+  "main": "dist/feathers",
+  "types": "dist/feathers",
+  "files": [
+    "CHANGELOG.md",
+    "LICENSE",
+    "README.md",
+    "src/**",
+    "dist/**",
+    "*.d.ts",
+    "*.js"
+  ],
+  "scripts": {
+    "compile": "tsc",
+    "version": "npm run build",
+    "clean": "shx rm -rf dist/ && shx mkdir -p dist",
+    "build": "npm run clean && npm run compile && npm run webpack",
+    "mocha": "mocha --config ../../.mocharc.json --recursive test/**/*.test.ts",
+    "test": "npm run build && npm run mocha",
+    "webpack": "webpack --config webpack/feathers.js && webpack --config webpack/feathers.min.js && webpack --config webpack/core.js && webpack --config webpack/core.min.js"
+  },
+  "browserslist": [
+    "last 2 versions",
+    "IE 11"
+  ],
+  "dependencies": {
+    "@feathersjs/authentication-client": "^5.0.45",
+    "@feathersjs/errors": "^5.0.45",
+    "@feathersjs/feathers": "^5.0.45",
+    "@feathersjs/rest-client": "^5.0.45",
+    "@feathersjs/socketio-client": "^5.0.45"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.0",
+    "@babel/preset-env": "^7.29.2",
+    "@feathersjs/express": "^5.0.45",
+    "@feathersjs/memory": "^5.0.45",
+    "@feathersjs/socketio": "^5.0.45",
+    "@feathersjs/tests": "^5.0.45",
+    "babel-loader": "^10.1.1",
+    "mocha": "^11.7.5",
+    "node-fetch": "^2.6.1",
+    "shx": "^0.4.0",
+    "socket.io-client": "^4.8.3",
+    "superagent": "^10.3.0",
+    "ts-loader": "^9.5.4",
+    "typescript": "^5.9.3",
+    "webpack": "^5.105.4",
+    "webpack-cli": "^7.0.2",
+    "webpack-merge": "^6.0.1"
+  },
+  "gitHead": "90caf635aec850550b9d37bea2762af959d9e8d5"
+}

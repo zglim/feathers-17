@@ -1,0 +1,45 @@
+{
+  "name": "docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress --port 3333 --open",
+    "build": "vitepress build",
+    "serve": "vitepress serve",
+    "preview-https": "pnpm run build && serve .vitepress/dist",
+    "prefetch": "esno .vitepress/scripts/fetch-avatars.ts",
+    "start": "npm run dev"
+  },
+  "dependencies": {
+    "@vueuse/core": "^14.2.1",
+    "date-fns": "^4.1.0",
+    "element-plus": "^2.13.6",
+    "query-string": "^9.3.1",
+    "shiki": "^4.0.2",
+    "vue": "^3.5.31"
+  },
+  "devDependencies": {
+    "@feathersjs/generators": "^5.0.43",
+    "@iconify-json/carbon": "^1.2.20",
+    "@types/node": "^25.5.0",
+    "@unocss/preset-typography": "^66.6.7",
+    "@unocss/reset": "^66.6.7",
+    "@unocss/transformer-directives": "^66.6.7",
+    "@vitejs/plugin-vue": "^6.0.5",
+    "esno": "^4.8.0",
+    "fast-glob": "^3.3.3",
+    "flexsearch": "^0.7.31",
+    "https-localhost": "^4.7.1",
+    "markdown-it": "^14.1.1",
+    "sass": "^1.98.0",
+    "sitemap": "^9.0.1",
+    "unocss": "^66.6.7",
+    "unplugin-auto-import": "^21.0.0",
+    "unplugin-vue-components": "^32.0.0",
+    "vite-plugin-pwa": "^1.2.0",
+    "vitepress": "^1.6.4",
+    "vitepress-plugin-google-analytics": "^1.0.2",
+    "vitepress-plugin-search": "^1.0.4-alpha.22",
+    "workbox-window": "^7.4.0"
+  }
+}
