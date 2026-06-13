@@ -9,6 +9,7 @@ import {
   addVersions,
   install
 } from '../commons.js'
+import { frameworkDependencies, transportDependencies } from '../transport.js'
 import { generate as connectionGenerator, prompts as connectionPrompts } from '../connection/index.js'
 
 // Set __dirname in es module
@@ -153,8 +154,6 @@ export const generate = (ctx: AppGeneratorArguments) =>
     .then(
       install(
         ({ transports, framework, dependencyVersions, dependencies, schema }) => {
-          const hasSocketio = transports.includes('websockets')
-
           dependencies.push(
             '@feathersjs/feathers',
             '@feathersjs/errors',
@@ -167,17 +166,8 @@ export const generate = (ctx: AppGeneratorArguments) =>
             'winston'
           )
 
-          if (hasSocketio) {
-            dependencies.push('@feathersjs/socketio')
-          }
-
-          if (framework === 'koa') {
-            dependencies.push('@feathersjs/koa')
-          }
-
-          if (framework === 'express') {
-            dependencies.push('@feathersjs/express', 'compression')
-          }
+          dependencies.push(...transportDependencies(transports))
+          dependencies.push(...frameworkDependencies(framework))
 
           if (schema === 'typebox') {
             dependencies.push('@feathersjs/typebox')

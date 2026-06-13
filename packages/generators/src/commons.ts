@@ -33,6 +33,16 @@ export const DATABASE_TYPES = ['mongodb', 'mysql', 'postgresql', 'sqlite', 'mssq
 export type DatabaseType = (typeof DATABASE_TYPES)[number]
 
 /**
+ * The HTTP framework used by the generated application
+ */
+export type Framework = 'koa' | 'express'
+
+/**
+ * Available transport types
+ */
+export type Transport = 'rest' | 'websockets'
+
+/**
  * Returns the name of the Feathers database adapter for a supported database type
  *
  * @param database The type of the database
@@ -56,11 +66,11 @@ export type FeathersAppInfo = {
   /**
    * A list of all chosen transports
    */
-  transports: ('rest' | 'websockets')[]
+  transports: Transport[]
   /**
    * The HTTP framework used
    */
-  framework: 'koa' | 'express'
+  framework: Framework
   /**
    * The main schema definition format
    */
@@ -358,21 +368,5 @@ export const yyyymmddhhmmss = (offset = 0) => {
   )
 }
 
-/**
- * Render a template if `local` authentication strategy has been selected
- * @param authStrategies The list of selected authentication strategies
- * @param content The content to render if `local` is selected
- * @param alt The content to render if `local` is not selected
- * @returns
- */
-export const localTemplate = (authStrategies: string[], content: string, alt = '') =>
-  authStrategies.includes('local') ? content : alt
-
-/**
- * Render a template if an `oauth` authentication strategy has been selected
- * @param authStrategies
- * @param content
- * @returns
- */
-export const oauthTemplate = (authStrategies: string[], content: string) =>
-  authStrategies.filter((s) => s !== 'local').length > 0 ? content : ''
+// Re-export auth-strategy helpers so consumers can import from either location
+export { localTemplate, oauthTemplate } from './auth-strategies.js'
