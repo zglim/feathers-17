@@ -7,7 +7,8 @@ const template = ({
   authStrategies,
   upperName,
   type,
-  lib
+  lib,
+  path
 }: AuthenticationGeneratorContext) => /* ts */ `// For more information about this file see https://dove.feathersjs.com/guides/cli/client.test.html
 import assert from 'assert'
 import axios from 'axios'
@@ -45,13 +46,13 @@ describe('application client tests', () => {
       password: 'supersecret'
     }
 
-    await client.service('users').create(userData)
-    
+    await client.service('${path}').create(userData)
+
     const { user, accessToken } = await client.authenticate({
       strategy: 'local',
       ...userData
     })
-    
+
     assert.ok(accessToken, 'Created access token for user')
     assert.ok(user, 'Includes user in authentication data')
     assert.strictEqual(user.password, undefined, 'Password is hidden to clients')
@@ -59,7 +60,7 @@ describe('application client tests', () => {
     await client.logout()
 
     // Remove the test user on the server
-    await app.service('users').remove(user.${type === 'mongodb' ? '_id' : 'id'})
+    await app.service('${path}').remove(user.${type === 'mongodb' ? '_id' : 'id'})
   })`
   )}
 })

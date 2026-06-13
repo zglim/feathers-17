@@ -84,7 +84,8 @@ export const generate = (ctx: AuthenticationGeneratorArguments) =>
       const serviceContext = await serviceGenerator({
         ...ctx,
         name: ctx.service,
-        isEntityService: true
+        isEntityService: true,
+        authentication: true
       })
 
       return {

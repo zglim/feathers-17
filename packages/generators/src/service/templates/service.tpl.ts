@@ -71,17 +71,7 @@ export const ${camelName} = (app: Application) => {
         schemaHooks.resolveResult(${camelName}Resolver),`
           : ''
       }
-      ],${
-        isEntityService
-          ? `
-      find: [authenticate('jwt')],
-      get: [authenticate('jwt')],
-      create: [],
-      update: [authenticate('jwt')],
-      patch: [authenticate('jwt')],
-      remove: [authenticate('jwt')]`
-          : ''
-      }
+      ]
     },
     before: {
       all: [${

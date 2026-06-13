@@ -17,10 +17,10 @@ export async function up(knex: Knex): Promise<void> {
         ? authStrategies
             .map((name) =>
               name === 'local'
-                ? `    
+                ? `
     table.string('email').unique()
     table.string('password')`
-                : `    
+                : `
     table.string('${name}Id')`
             )
             .join('\n')
